@@ -1,0 +1,45 @@
+version: '3.8'
+
+services:
+  # 1. Message Broker (The hand-off point)
+  redis:
+    image: "redis:alpine"
+    ports:
+      - "6379:6379"
+
+  # 2. FastAPI Backend (The Gatekeeper)
+  backend:
+    build: .
+    command: uvicorn api.main:app --host 0.0.0.0 --port 8000 --reload
+    volumes:
+      - .:/app
+    ports:
+      - "8000:8000"
+    depends_on:
+      - redis
+    environment:
+      - REDIS_URL=redis://redis:6379/0
+      - GEMINI_API_KEY=${GEMINI_API_KEY}
+
+  # 3. Celery Worker (The Muscle)
+  worker:
+    build: .
+    command: celery -A celery_worker worker --loglevel=info
+    volumes:
+      - .:/app
+    depends_on:
+      - redis
+    environment:
+      - REDIS_URL=redis://redis:6379/0
+      - GEMINI_API_KEY=${GEMINI_API_KEY}
+
+  # 4. React Frontend (The Dashboard)
+  frontend:
+    build: ./dashboard
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./dashboard:/app
+      - /app/node_modules
+    environment:
+      - WDS_SOCKET_PORT=0 # Fixes hot-reload in Docker

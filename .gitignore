@@ -1,0 +1,33 @@
+# Environment Variables & Secrets
+.env
+
+# Python Binaries & Caches
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+.venv/
+env/
+
+# Uploaded Files & Output Caches
+data/ocr-uploads/
+cluster_cache.json
+*.pt
+*.bin
+*.onnx
+*.safetensors
+.huggingface/
+
+# Node / Frontend Build Outputs
+node_modules/
+frontend/node_modules/
+frontend/build/
+build/
+dist/
+
+# OS & IDE Files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.dbchromedriver.exe/
+*.exe

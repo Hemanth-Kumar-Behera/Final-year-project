@@ -1,0 +1,13 @@
+fastapi
+uvicorn
+python-multipart
+celery
+redis
+easyocr
+google-generativeai
+torch
+torchvision
+torchaudio
+opencv-python-headless
+beautifulsoup4
+requests
